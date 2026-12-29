@@ -20,7 +20,9 @@ make APP=build/staged/Tuck.app
 codesign --verify --strict --verbose build/staged/Tuck.app
 ```
 
-`make test` runs Blood tests and `bar_test.m` in a graphical session. The native test stubs the Blood callback. For changes to hiding or placement, also use a disposable menu bar icon to verify repeated hide/show cycles and recovery on reopen. Never rearrange the user's icons or change Thaw. Ask before quitting or restarting a running Tuck. Staging a build does not update the running process.
+`make test` runs Blood tests and `bar_test.m` in a graphical session. The native test stubs the Blood callback. For changes to hiding or placement, also use a disposable menu bar icon to verify repeated hide/show cycles and recovery on reopen. Never rearrange the user's icons or change Thaw.
+
+During local testing, deploy each verified app build to `build/Tuck.app` and restart that copy without asking. Verify the new build is running. Leave other copies and unrelated apps alone.
 
 ## Repository
 
