@@ -26,4 +26,4 @@ During local testing, deploy each verified app build to `build/Tuck.app` and res
 
 ## Repository
 
-[threat0512/tuck](https://github.com/threat0512/tuck) is public. Keep commits focused, with regression tests alongside the behavior they cover. Exclude `build/`, personal paths, and desktop captures. Update `README.md` when setup or usage changes and this file when architecture, constraints, or verification steps change.
+[threat0512/tuck](https://github.com/threat0512/tuck) is public. Keep commits focused, with regression tests alongside the behavior they cover. In the maintainer's checkout, push verified changes to the tracked GitHub branch without asking again. Verify the remote commit and never force-push. Exclude `build/`, personal paths, and desktop captures. Update `README.md` when setup or usage changes and this file when architecture, constraints, or verification steps change.
