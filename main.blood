@@ -1,0 +1,26 @@
+namespace tuck
+
+priv extern service MenuBar {
+    fn run() = "tuck_run"
+    fn draw(width: f64, hide: bool, label: std.ffi.CStr) = "tuck_draw"
+}
+
+// macOS 27 can discard a single extra-wide item. Split the space across
+// two items, leaving room for AppKit's padding on both sides of each one.
+priv fn spacer_width(screen: f64) -> f64 {
+    if screen < 320.0 { return 0.0 }
+    screen / 2.0 - 32.0
+}
+
+@export("tuck_update")
+pub fn update(collapse: bool, screen: f64) {
+    provide { MenuBar } {
+        let width = spacer_width(screen)
+        let hide = collapse && width > 0.0
+        MenuBar.draw(width, hide, if hide { c"Show Icons" } else { c"Hide Icons" })
+    }
+}
+
+pub fn main() {
+    provide { MenuBar } { MenuBar.run() }
+}

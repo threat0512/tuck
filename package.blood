@@ -1,0 +1,12 @@
+Package {
+    name: "tuck"
+    entry: "tuck.main"
+    ffi: Ffi {
+        symbols: ["tuck_run", "tuck_draw", "tuck_update"]
+        macos: Link {
+            c_sources: ["bar.m"]
+            c_flags: ["-fobjc-arc"]
+            frameworks: ["AppKit", "Foundation"]
+        }
+    }
+}
