@@ -16,7 +16,7 @@ open build/Tuck.app
 ## Arrange icons
 
 1. Hold **⌘** and drag the icons you want to hide to the **left of Tuck's chevron**.
-2. Click the up chevron to hide them. Click the down chevron to bring them back.
+2. Click **‹** to hide the icons. Click **›** to bring them back.
 3. Right-click the chevron to show the setup hint again or quit Tuck.
 
 If you lose sight of the chevron, open Tuck again to expand the bar.

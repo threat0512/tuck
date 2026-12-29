@@ -12,13 +12,14 @@ int main(void) {
         [app applicationDidFinishLaunching:[NSNotification notificationWithName:NSApplicationDidFinishLaunchingNotification object:NSApp]];
         [app arrange:nil];
         assert([arrow.button.title containsString:@"chevron"]);
-        assert(NSEqualSizes(up.size, NSMakeSize(17, 10)) && NSEqualSizes(up.size, down.size));
+        assert(arrow.button.image == leftChevron);
+        assert(leftChevron.size.width == 17 && NSEqualSizes(leftChevron.size, rightChevron.size));
         NSImage *prepared = gap.button.image;
         assert(prepared && !gap.visible && !anchor.button.image);
         for (int i = 0; i < 4; i++) {
             bool hide = i % 2 == 0;
             [app toggle:nil];
-            assert(arrow.button.image == (hide ? down : up));
+            assert(arrow.button.image == (hide ? rightChevron : leftChevron));
             assert(!arrow.button.title.length);
             assert(gap.visible == hide && gap.length == 992 && gap.button.image == prepared);
             assert(anchor.visible && anchor.length == (hide ? 992 : 0));

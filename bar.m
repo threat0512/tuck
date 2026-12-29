@@ -3,7 +3,7 @@
 extern void tuck_update(bool collapse, double screen);
 
 static NSStatusItem *arrow, *gap, *anchor;
-static NSImage *up, *down, *space;
+static NSImage *leftChevron, *rightChevron, *space;
 static CGFloat barWidth;
 static bool collapsed;
 static NSString *const setupHint = @"⌘-drag icons left of the chevron";
@@ -15,8 +15,8 @@ static NSString *const didCollapse = @"DidCollapse";
 
 static NSImage *chevron(NSString *name) {
     NSImage *symbol = [NSImage imageWithSystemSymbolName:name accessibilityDescription:nil];
-    NSImage *image = [NSImage imageWithSize:NSMakeSize(17, 10) flipped:NO drawingHandler:^BOOL(NSRect rect) {
-        [symbol drawInRect:rect];
+    NSImage *image = [NSImage imageWithSize:NSMakeSize(17, 17) flipped:NO drawingHandler:^BOOL(NSRect rect) {
+        [symbol drawInRect:NSInsetRect(rect, 3.5, 0)];
         return YES;
     }];
     image.template = YES;
@@ -54,15 +54,15 @@ void tuck_draw(double width, bool hide, const char *label) {
         arrow.button.imagePosition = NSImageOnly;
     }
     NSString *state = hide ? @"Collapsed" : @"Expanded";
-    arrow.button.image = hide ? down : up;
+    arrow.button.image = hide ? rightChevron : leftChevron;
     arrow.button.accessibilityLabel = [NSString stringWithFormat:@"Tuck, %@. %@", state, @(label)];
     arrow.button.toolTip = [NSString stringWithFormat:@"Tuck: %@ — %@\n%@", state, @(label), menuHint];
 }
 
 @implementation Tuck
 - (void)applicationDidFinishLaunching:(NSNotification *)note {
-    up = chevron(@"chevron.up");
-    down = chevron(@"chevron.down");
+    leftChevron = chevron(@"chevron.left");
+    rightChevron = chevron(@"chevron.right");
     arrow = [NSStatusBar.systemStatusBar statusItemWithLength:NSVariableStatusItemLength];
     arrow.autosaveName = @"Chevron";
     arrow.button.target = self;
