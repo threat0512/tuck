@@ -12,7 +12,7 @@ int main(void) {
         [app applicationDidFinishLaunching:[NSNotification notificationWithName:NSApplicationDidFinishLaunchingNotification object:NSApp]];
         [app arrange:nil];
         assert([arrow.button.title containsString:@"chevron"]);
-        assert(up.size.width > 2 * up.size.height && NSEqualSizes(up.size, down.size));
+        assert(NSEqualSizes(up.size, NSMakeSize(17, 10)) && NSEqualSizes(up.size, down.size));
         NSImage *prepared = gap.button.image;
         assert(prepared && !gap.visible && !anchor.button.image);
         for (int i = 0; i < 4; i++) {

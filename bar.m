@@ -15,7 +15,7 @@ static NSString *const didCollapse = @"DidCollapse";
 
 static NSImage *chevron(NSString *name) {
     NSImage *symbol = [NSImage imageWithSystemSymbolName:name accessibilityDescription:nil];
-    NSImage *image = [NSImage imageWithSize:NSMakeSize(17, 7) flipped:NO drawingHandler:^BOOL(NSRect rect) {
+    NSImage *image = [NSImage imageWithSize:NSMakeSize(17, 10) flipped:NO drawingHandler:^BOOL(NSRect rect) {
         [symbol drawInRect:rect];
         return YES;
     }];
