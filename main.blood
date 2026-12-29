@@ -24,3 +24,12 @@ pub fn update(collapse: bool, screen: f64) {
 pub fn main() {
     provide { MenuBar } { MenuBar.run() }
 }
+
+test "two spacers fill the bar without an oversized item" {
+    for screen in [700.0f64, 1280.0, 1728.0, 2048.0, 3840.0] {
+        let width = spacer_width(screen)
+        assert width + 16.0 < screen / 2.0
+        assert 2.0 * (width + 16.0) + 34.0 >= screen
+    }
+    assert spacer_width(0.0) == 0.0
+}
